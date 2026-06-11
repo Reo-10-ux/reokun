@@ -1,0 +1,90 @@
+/* カード上部 */
+
+.page-container {
+  text-align: center;
+  margin: 0 auto;
+}
+
+.tweet-header {
+border-bottom: 2px solid #e8f5e9;
+padding-bottom: 12px;margin-bottom: 15px;}
+
+.tweet-title {
+color: #2e7d32;
+margin: 0;
+font-size: 24px;}
+
+.email {color: #777;
+font-size: 13px;
+margin-top: 5px;
+}
+
+/* 情報欄 */
+
+.tweet-info {
+margin-bottom: 20px;
+}
+
+.info-row {
+display: flex;
+margin-bottom: 12px;
+align-items: flex-start;
+}
+
+.label {
+width: 70px;
+min-width: 70px;
+background: #e8f5e9;
+color: #2e7d32;
+font-weight: bold;
+padding: 6px 10px;
+border-radius: 6px;
+text-align: center;
+}
+
+.value {
+flex: 1;
+margin-left: 10px;
+line-height: 1.6;
+}
+
+/* ボタン群 */
+
+.tweet-buttons {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+justify-content: center;
+}
+
+.detail-btn {
+background: #42a5f5;
+color: white;
+}
+
+.edit-btn {
+background: #ffa726;
+color: white;
+}
+
+.delete-btn {background: #ef5350;color: white;
+border: none;
+border-radius: 8px;
+padding: 8px 14px;
+cursor: pointer;}
+
+/* いいね */
+
+.like-btn {
+display: inline-block;
+background: #ffebee;
+color: #e53935;
+padding: 8px 14px;
+border-radius: 20px;
+margin-bottom: 15px;
+font-weight: bold;
+}
+
+.like-btn:hover {
+background: #ffcdd2;
+}

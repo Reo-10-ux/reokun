@@ -1,0 +1,87 @@
+<div class="page-container">
+    <h1>添加物</h1>
+    <h3>一覧ページ</h3>
+
+    <h3>投稿を検索</h3>
+
+    <%= form_tag({controller:"tweets",action:"index"}, method: :get) do %>
+    <%= text_field_tag :search %>
+    <%= submit_tag '検索する' %>
+    <% end %>
+
+    <%= link_to "新規投稿へ", new_tweet_path %>
+
+    <div class="tweets-container">
+        <% @tweets.each do |t| %>
+            <div class="tweet">
+
+                <p class="email">
+                    <%= t.user.email %>
+                </p>
+
+                <% if user_signed_in? %>
+                    <%= link_to "マイページへ", user_path(current_user.id) %>
+                <% end %>
+
+                <h3 class="tweet-title">
+                    <%= t.name %>
+                </h3>
+
+                <p class="tweet-role">
+                    <strong>役割：</strong>
+                    <%= t.role %>
+                </p>
+
+                <p class="tweet-effect">
+                    <strong>影響：</strong>
+                    <%= t.effect %>
+                </p>
+
+                <% if user_signed_in? %>
+                    <% if current_user.already_liked?(t) %>
+                        <%= link_to tweet_like_path(id: t.id, tweet_id: t.id),
+                            method: :delete,
+                            class: "like-btn" do %>
+                            <i class="fas fa-heart"></i>
+                            <%= t.likes.count %>
+                    <% end %>
+
+                    <% else %>
+                        <%= link_to tweet_likes_path(id: t.id, tweet_id: t.id),
+                            method: :post,
+                            class: "like-btn" do %>
+                            <i class="far fa-heart"></i>
+                            <%= t.likes.count %>
+                    <% end %>
+
+                    <% end %>
+
+                <% else %>
+                    <p>
+                    いいね数：
+                    <%= t.likes.count %>
+                    </p>
+                <% end %>
+
+                <div class="tweet-buttons">
+                    <%= link_to "詳細へ",
+                        tweet_path(t.id),
+                        class: "detail-btn" %>
+
+                    <%= link_to "編集する",
+                        edit_tweet_path(t.id),
+                        class: "edit-btn" %>
+
+                    <%= button_to "削除する",
+                        tweet_path(t.id),
+                        method: :delete,
+                        class: "delete-btn" %>
+
+                </div>
+
+            </div>
+
+        <% end %>
+
+    </div>
+</div>
